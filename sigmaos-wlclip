@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# sigmaos-wlclip — Wayland clipboard manager for SigmaOS.
+# Wraps wl-copy(1)/wl-paste(1)/wl-clip-persist(1): copy text, paste,
+# list MIME types, save clipboard to file, restore from file.
+# Complements X11 tools (xclip/xsel) for wlroots/Hyprland sessions.
+# Inspired by wl-clipboard(1) and CopyQ.
+#
+# Commands:
+#   sigmaos-wlclip copy [TEXT|--stdin]   Copy text (or stdin) to clipboard
+#   sigmaos-wlclip paste                 Paste clipboard to stdout
+#   sigmaos-wlclip types                 List offered MIME types
+#   sigmaos-wlclip save FILE             Save clipboard to file
+#   sigmaos-wlclip restore FILE          Restore file contents to clipboard
+#   sigmaos-wlclip watch [CMD]           Persist clipboard across selections
+#   -h, --help                           Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 wl-clipboard missing.
+
+set -u
+PROG="sigmaos-wlclip"
+WL_COPY="${SIGMAOS_WL_COPY:-wl-copy}"
+WL_PASTE="${SIGMAOS_WL_PASTE:-wl-paste}"
+WL_PERSIST="${SIGMAOS_WL_CLIP_PERSIST:-wl-clip-persist}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  copy [TEXT|--stdin]   Copy TEXT (or stdin) to clipboard
+  paste                 Print clipboard contents
+  types                 List MIME types offered by clipboard owner
+  save FILE             Save clipboard to FILE
+  restore FILE          Copy FILE contents to clipboard
+  watch [CMD]           Keep clipboard after selection (persist)
+  -h, --help            Show this help
+EOF
+}
+
+have_wl() {
+    command -v "$WL_COPY" >/dev/null 2>&1 && command -v "$WL_PASTE" >/dev/null 2>&1 || {
+        echo "$PROG: wl-clipboard not installed (sudo pacman -S wl-clipboard)" >&2; return 2; }
+}
+
+cmd_copy() {
+    have_wl || return 2
+    local arg="${1:-}"
+    if [[ "$arg" == "--stdin" || -z "$arg" ]]; then
+        "$WL_COPY"
+    else
+        printf '%s' "$arg" | "$WL_COPY"
+    fi && echo "copied"
+}
+
+cmd_paste() { have_wl || return 2; "$WL_PASTE"; }
+
+cmd_types() { have_wl || return 2; "$WL_PASTE" --list-types 2>/dev/null; }
+
+cmd_save() {
+    have_wl || return 2
+    local f="${1:-}"
+    [[ -n "$f" ]] || { echo "Usage: $PROG save FILE" >&2; return 1; }
+    "$WL_PASTE" --type text > "$f" && echo "saved: $f"
+}
+
+cmd_restore() {
+    have_wl || return 2
+    local f="${1:-}"
+    [[ -f "$f" ]] || { echo "Usage: $PROG restore FILE" >&2; return 1; }
+    "$WL_COPY" < "$f" && echo "restored: $f"
+}
+
+cmd_watch() {
+    command -v "$WL_PERSIST" >/dev/null 2>&1 || {
+        echo "$PROG: wl-clip-persist not installed" >&2; return 2; }
+    "$WL_PERSIST" "${1:-}" && echo "clipboard persisted"
+}
+
+case "${1:-paste}" in
+    copy)    shift; cmd_copy "$@" ;;
+    paste)   cmd_paste ;;
+    types)   cmd_types ;;
+    save)    shift; cmd_save "$@" ;;
+    restore) shift; cmd_restore "$@" ;;
+    watch)   shift; cmd_watch "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")      cmd_paste ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
