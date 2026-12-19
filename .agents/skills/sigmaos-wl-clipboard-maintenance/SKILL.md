@@ -1,6 +1,6 @@
 ---
 name: sigmaos-wl-clipboard-maintenance
-description: Maintain SigmaOS-wl-clipboard (sigmaos): Wayland clipboard manager — wl-copy/paste/persist wrapper.
+description: "Maintain SigmaOS-wl-clipboard (sigmaos): Wayland clipboard manager — wl-copy/paste/persist wrapper."
 ---
 
 # SigmaOS-wl-clipboard Maintenance & Parity Skill
