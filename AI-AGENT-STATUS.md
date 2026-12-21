@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-wl-clipboard
 - **Description:** Wayland clipboard manager — wl-copy/paste/persist wrapper.
-- **Implementation:** Shell tool(s): sigmaos-wlclip
+- **Implementation:** shell tool(s): `sigmaos-wlclip`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
