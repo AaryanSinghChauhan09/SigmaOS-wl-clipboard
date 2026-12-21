@@ -1,12 +1,11 @@
 # Changelog
 
-All notable changes to `SigmaOS-wl-clipboard` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: Wayland clipboard manager — wl-copy/paste/persist wrapper.
+- initial wl-clipboard component (2026-12-06, `27a2f98`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `24c7b76`)
