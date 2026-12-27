@@ -2,7 +2,7 @@
 
 - **Description:** Wayland clipboard manager — wl-copy/paste/persist wrapper.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-wlclip`
 - **Tests:** `tests/` present
 - **Provides:** `desktop`
