@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Wayland clipboard manager — wl-copy/paste/persist wrapper.
- Wayland clipboard manager — wl-copy/paste/persist wrapper.
+ SigmaOS component: Wayland clipboard manager — wl-copy/paste/persist wrapper.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
