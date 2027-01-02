@@ -1,6 +1,7 @@
 ## SigmaOS-wl-clipboard
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-wl-clipboard — Development Plan
 - [wl-clipboard_Wiki](wl-clipboard_Wiki.md) — SigmaOS-wl-clipboard Component Wiki
 
 ## Fleet
